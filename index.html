@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ Vùng 6 - Vùng 7</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#183344;font:15px system-ui,"Segoe UI",sans-serif}
+#togglePanel{display:block;margin:0 24px 10px auto;background:#fff;border:1px solid #cbd8d4;border-radius:8px;padding:8px 13px;cursor:pointer;color:#183344;font:inherit}body.panel-hidden main{grid-template-columns:minmax(0,1fr)}body.panel-hidden aside{display:none}body.panel-hidden #map{width:100%;height:calc(100vh - 205px)}@media(max-width:900px){#togglePanel{margin:0 12px 10px auto}body.panel-hidden #map{height:70vh}}
+body.read-only .edit-only{display:none!important}body.read-only header p{font-size:0}body.read-only header p:after{content:'Chế độ chỉ xem · Tìm địa bàn ở danh sách bên cạnh';font-size:15px;color:#5d7077}\nheader{max-width:1400px;margin:auto;padding:20px 24px 14px;display:flex;justify-content:space-between;gap:18px;align-items:end}h1{font-size:24px;margin:0 0 5px}p{margin:0;color:#5d7077}
+main{max-width:1400px;margin:auto;padding:0 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+#map{height:calc(100vh - 150px);min-height:530px;border:1px solid #d8e2df;border-radius:12px;background:#e7eff1}
+aside{display:flex;flex-direction:column;gap:14px}.card{background:white;border:1px solid #d8e2df;border-radius:12px;padding:14px}
+h2{font-size:14px;letter-spacing:.04em;color:#405963;margin:0 0 10px}
+.palette{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.swatch{height:38px;border:2px solid white;border-radius:8px;cursor:pointer;box-shadow:0 0 0 1px #ccd8d4}.swatch.active{outline:3px solid #183c2b;outline-offset:1px}
+button,.filelabel{border:1px solid #d4dfdc;background:#f7faf9;border-radius:8px;padding:8px 10px;cursor:pointer;color:#183344;font:inherit}
+button:hover,.filelabel:hover{background:#eaf2ef}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px}
+input[type=search]{width:100%;border:1px solid #d4dfdc;border-radius:8px;padding:10px;font:inherit;background:#f7faf9}
+ .map-note-label{background:#fff;border:1px solid #9aa8a5;border-radius:5px;padding:5px 8px;color:#243b43;font-size:12px;white-space:normal;max-width:180px;box-shadow:0 1px 4px #0002}.map-note-label:before{border-top-color:#9aa8a5}
+#items{height:calc(100vh - 430px);min-height:220px;overflow:auto;margin-top:10px}.item{padding:7px 9px;border-radius:7px;display:flex;gap:8px;align-items:center;cursor:pointer}.item:hover,.item.selected{background:#edf3f0}.dot{width:12px;height:12px;border:1px solid #cdd7d3;border-radius:3px;flex:none}
+.map-column{min-width:0}.legend-wrap{margin-top:14px;padding:0}.legend-card{background:#fff;border:1px solid #d8e2df;border-radius:12px;padding:14px}.legend-entry{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 8px 4px 0;border:1px solid #e1e8e5;border-radius:8px;background:#fbfdfc}.legend-symbol{width:16px;height:16px;display:inline-block;flex:none}.legend-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.legend-form input[type=text]{min-width:180px;flex:1;border:1px solid #d4dfdc;border-radius:8px;padding:9px;font:inherit}.legend-entry .legend-delete{width:25px;height:25px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:#82918e;cursor:pointer;transition:background .15s,color .15s}
+.legend-entry .legend-delete:hover{background:#fdebec;color:#c9363e}
+.legend-entry .legend-delete svg{width:14px;height:14px;display:block}@media(max-width:900px){.legend-wrap{padding:0}}
+.small{font-size:12px;color:#62767b}#status{font-size:13px;color:#52656b;margin-top:9px}.leaflet-container{font:inherit}.leaflet-tooltip.area-label{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;color:#243b43;font-size:9px;font-weight:500;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff;pointer-events:none}.leaflet-tooltip.area-label:before{display:none}
+@media(max-width:900px){header{display:block}main{grid-template-columns:1fr;padding:0 12px 16px}#map{height:58vh;min-height:360px}#items{height:280px}}
+</style></head><body class="panel-hidden">
+<header><div><h1>Bản đồ Vùng 6 - Vùng 7</h1><p>Long An · Đồng Tháp · Tiền Giang · Bến Tre · Vĩnh Long · Trà Vinh · An Giang · Kiên Giang · Cần Thơ · Hậu Giang · Sóc Trăng · Bạc Liêu · Cà Mau</p></div><span class="small">Bản đồ đơn vị hành chính cấp xã sau sáp nhập năm 2025</span></header>
+<button id="togglePanel" type="button" aria-expanded="false">Hiện bảng công cụ ▶</button><main><div class="map-column"><div id="map"></div><section class="legend-wrap">
+ <div class="legend-card">
+  <h2>CHÚ THÍCH BẢN ĐỒ</h2>
+  <div id="customLegendList"><span class="small">Chưa có chú thích nào.</span></div>
+  <div class="legend-form edit-only">
+   <label for="legendShape">Hình:</label>
+   <select id="legendShape" style="border:1px solid #d4dfdc;border-radius:8px;padding:8px;background:#f7faf9">
+    <option value="circle">Hình tròn</option><option value="square">Hình vuông</option>
+    <option value="triangle">Tam giác</option><option value="diamond">Hình thoi</option><option value="star">Ngôi sao</option>
+   </select>
+   <label for="legendColor">Màu:</label><input type="color" id="legendColor" value="#e65359">
+   <input type="text" id="legendText" placeholder="Nhập nội dung chú thích...">
+   <button type="button" id="addLegend">＋ Thêm chú thích</button>
+  </div>
+ </div>
+</section></div><aside>
+<section class="card"><h2>MÀU ĐANG CHỌN</h2><div class="palette edit-only" id="palette"></div>
+<div class="controls"><label><input type="checkbox" id="labels" checked> Hiện tên xã, phường</label><button class="edit-only" id="reset">Xóa màu</button><button class="edit-only" id="export">Xuất dữ liệu bản đồ</button><label class="filelabel edit-only">Nhập dữ liệu bản đồ <input id="import" type="file" accept=".json" hidden></label></div><div id="status">Đang tải dữ liệu ranh giới…</div><div class="small" style="margin-top:10px" id="provinceLegend"><div id="oldProvinceLegend" style="display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:6px"></div></div></section>
+<section class="card"><h2>DANH SÁCH XÃ, PHƯỜNG</h2><input id="search" type="search" placeholder="Tìm xã, phường…"><div id="items"><div class="small" style="padding:10px">Đang tải danh sách…</div></div></section>
+<section class="card"><h2>CHÚ THÍCH</h2><div class="small">Chọn màu, sau đó bấm xã/phường để tô. Bản đồ Vùng 2: địa giới 8 tỉnh cũ, hiển thị xã/phường mới sau sáp nhập năm 2025. Đối chiếu xã cũ - xã mới: tinhthanhpho.com (CC BY 4.0). Ranh giới GeoJSON; không phải bản đồ đo đạc pháp lý.</div></section>
+<section class="card edit-only"><h2>GHI CHÚ</h2>
+<textarea id="notes" rows="3" placeholder="Nhập nội dung ghi chú..." style="width:100%;resize:vertical;border:1px solid #d4dfdc;border-radius:8px;padding:10px;font:inherit;background:#f7faf9;color:#183344"></textarea>
+<div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+  <label for="noteColor">Màu chấm ghi chú:</label>
+  <input type="color" id="noteColor" value="#e65359"
+         style="width:45px;height:32px;padding:2px;cursor:pointer">
+</div>
+<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+  <label for="noteShape">Hình chấm ghi chú:</label>
+  <select id="noteShape" style="border:1px solid #d4dfdc;border-radius:8px;padding:7px;background:#f7faf9;color:#183344;font:inherit">
+    <option value="circle">Hình tròn</option>
+    <option value="square">Hình vuông</option>
+    <option value="triangle">Hình tam giác</option>
+    <option value="diamond">Hình thoi</option>
+    <option value="star">Ngôi sao</option>
+  </select>
+</div>
+ <div class="controls"><button id="addNote">＋ Đặt ghi chú lên bản đồ</button><button id="clearNotes">Xóa tất cả ghi chú</button></div>
+<div id="noteStatus" class="small" style="margin-top:8px">Nhập ghi chú, bấm “Đặt ghi chú lên bản đồ”, rồi chọn vị trí trên bản đồ.</div>
+</section>
+</aside></main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDl0UmlKUKWxHscS9dwIpy9-qY8X6_UN8A",authDomain:"bandodongbangsonghong.firebaseapp.com",databaseURL:"https://bandodongbangsonghong-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"bandodongbangsonghong",storageBucket:"bandodongbangsonghong.firebasestorage.app",messagingSenderId:"110123612719",appId:"1:110123612719:web:9177913cfd267eaaf664da",measurementId:"G-Y2PHZ03RR7"};
+// false = người truy cập chỉ xem; true = bật lại chức năng chỉnh sửa
+const EDIT_MODE = false;
+if (!EDIT_MODE) document.body.classList.add('read-only');
+firebase.initializeApp(firebaseConfig);const sharedRef=firebase.database().ref('vung67Map');let cloudReady=false,cloudDebounce=null;
+let customLegendItems=[];
+function pushShared(){
+  if(!EDIT_MODE || !cloudReady)return;
+  clearTimeout(cloudDebounce);
+  cloudDebounce=setTimeout(()=>{
+    sharedRef.set({
+      colors: colorById,
+      notes: mapNotes.map(n=>({
+        lat: n.lat,
+        lng: n.lng,
+        text: n.text,
+        color: n.color || '#e65359',
+        shape: n.shape || 'circle'
+      })),
+      noteText: notesBox.value,
+      legendItems: customLegendItems,
+      updatedAt: Date.now()
+    }).catch(e=>{
+      document.getElementById('status').textContent='Lỗi lưu Firebase: '+e.message;
+    });
+  },300);
+}
+const map=L.map('map').setView([9.6,105.4],7);
+const panelToggle=document.getElementById('togglePanel');
+requestAnimationFrame(()=>setTimeout(()=>map.invalidateSize(true),250));
+window.addEventListener('resize',()=>setTimeout(()=>map.invalidateSize(true),150));
+panelToggle.addEventListener('click',()=>{
+  const hidden=document.body.classList.toggle('panel-hidden');
+  panelToggle.textContent=hidden?'Hiện bảng công cụ ▶':'Ẩn bảng công cụ ◀';
+  panelToggle.setAttribute('aria-expanded',String(!hidden));
+  setTimeout(()=>{map.invalidateSize(true);if(layer)map.fitBounds(layer.getBounds(),{padding:[12,12]});},300);
+});
+// Không tải tile nền bên ngoài: tránh lỗi 403/blocked khi mở file trực tiếp.
+const colors=['#e65359','#f28b27','#f1c83d','#59a052','#74b8b1','#4e7fae','#304d83','#ad79a2','#f48e9c','#9b7763','#8dcc80','#b9b2ae','#d6a5c5','#ffffff'];
+// Mỗi tỉnh cũ có một màu riêng; xã/phường mới vẫn theo địa giới sau sáp nhập 2025.
+const oldProvinceColors={
+  "Long An":"#E6A23C",
+  "Đồng Tháp":"#4F9D69",
+  "Tiền Giang":"#477CC2",
+  "Bến Tre":"#B27AC8",
+  "Vĩnh Long":"#D96F8B",
+  "Trà Vinh":"#3FA6A0",
+  "An Giang":"#C36B2D",
+  "Kiên Giang":"#7C83D6",
+  "Cần Thơ":"#A2A832",
+  "Hậu Giang":"#D36CBA",
+  "Sóc Trăng":"#6B8E23",
+  "Bạc Liêu":"#8C6D4F",
+  "Cà Mau":"#4C7899"
+};
+// Mã tỉnh cũ trước khi sáp nhập cấp tỉnh năm 2025.
+const oldProvinceCodeNames={
+  "80":"Long An",
+  "87":"Đồng Tháp",
+  "82":"Tiền Giang",
+  "83":"Bến Tre",
+  "86":"Vĩnh Long",
+  "84":"Trà Vinh",
+  "89":"An Giang",
+  "91":"Kiên Giang",
+  "92":"Cần Thơ",
+  "93":"Hậu Giang",
+  "94":"Sóc Trăng",
+  "95":"Bạc Liêu",
+  "96":"Cà Mau"
+};
+const colorStoreKey='vung67_13tinhcu_colors_v1';
+let selectedColor=colors[3],features=[],layer,colorById={},layersById=new Map();
+try{colorById=JSON.parse(localStorage.getItem(colorStoreKey)||'{}')}catch(e){colorById={}}
+function saveColors(){try{localStorage.setItem(colorStoreKey,JSON.stringify(colorById));pushShared()}catch(e){document.getElementById('status').textContent='Không thể tự lưu màu trong trình duyệt này; hãy dùng Xuất màu để sao lưu.'}}
+const pal=document.getElementById('palette');
+colors.forEach(c=>{let b=document.createElement('button');b.className='swatch'+(c===selectedColor?' active':'');b.style.background=c;b.title=c;b.onclick=()=>{selectedColor=c;document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===b))};pal.appendChild(b)});
+const oldProvinceLegend=document.getElementById('oldProvinceLegend');
+Object.entries(oldProvinceColors).forEach(([name,color])=>{
+ const item=document.createElement('span');item.style.cssText='display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap';
+ const sw=document.createElement('i');sw.style.cssText=`display:inline-block;width:12px;height:12px;background:${color};border:1px solid #65736f`;
+ const label=document.createElement('span');label.textContent=name;
+ item.append(sw,label);oldProvinceLegend.append(item);
+});
+async function loadOldProvinceMap(){
+ const url='https://www.tinhthanhpho.com/data/ward-merge-history.json'; // Bảng ánh xạ xã cũ → xã mới, dữ liệu mở CC BY 4.0
+ const response=await fetch(url);
+ if(!response.ok)throw new Error('Không tải được bảng đối chiếu xã cũ - xã mới');
+ const raw=await response.json();
+ const rows=Array.isArray(raw)?raw:(raw.data||raw.rows||[]);
+ const counts=new Map();
+ rows.forEach(row=>{
+  const newCode=String(row.new_ward_code||row.new_ward?.code||'');
+  const oldCode=String(row.old_ward?.province_code||row.old_province_code||row.old_ward?.district?.province_code||'');
+  const oldName=oldProvinceCodeNames[oldCode];
+  if(!newCode||!oldName)return;
+  if(!counts.has(newCode))counts.set(newCode,new Map());
+  const m=counts.get(newCode);m.set(oldName,(m.get(oldName)||0)+1);
+ });
+ const result=new Map();
+ counts.forEach((m,code)=>{
+  const sorted=[...m.entries()].sort((a,b)=>b[1]-a[1]);
+  if(sorted.length)result.set(code,sorted[0][0]);
+ });
+ return result;
+}
+function props(f){return f.properties||{}}
+function nameOf(f){let p=props(f);return p.name||p['name:vi']||p.NAME_3||p.name_vi||p.ward_name||p.ten||p.ten_xa||p.ten_phuong||p.full_name||p.name_en||'Địa bàn'}
+function idOf(f){let p=props(f);return String(p.code||p.ma||p.id||p['@id']||nameOf(f))}
+function sty(f){const oldProvince=props(f).__oldProvince;return {color:'#ffffff',weight:1.25,opacity:1,fillColor:colorById[idOf(f)]||oldProvinceColors[oldProvince]||'#dfe8e3',fillOpacity:1}}
+function repaint(){if(layer)layer.setStyle(sty);renderList()}
+function focus(f){let l=layersById.get(idOf(f));if(l)map.fitBounds(l.getBounds(),{padding:[25,25],maxZoom:12})}
+function paint(f){if(!EDIT_MODE)return;colorById[idOf(f)]=selectedColor;saveColors();let l=layersById.get(idOf(f));if(l)l.setStyle({fillColor:selectedColor});renderList()}
+function renderList(){let q=document.getElementById('search').value.trim().toLocaleLowerCase('vi'),box=document.getElementById('items');box.innerHTML='';
+features.filter(f=>nameOf(f).toLocaleLowerCase('vi').includes(q)).sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'vi')).forEach(f=>{
+let row=document.createElement('div');row.className='item';let dot=document.createElement('span'),txt=document.createElement('span');dot.className='dot';dot.style.background=colorById[idOf(f)]||'#dfe8e3';txt.textContent=nameOf(f);row.append(dot,txt);row.onclick=()=>{document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));row.classList.add('selected');focus(f)};box.appendChild(row)})}
+document.getElementById('search').oninput=renderList;
+// Ghi chú tự lưu cục bộ trong trình duyệt hiện tại
+const notesBox=document.getElementById('notes'), noteStatus=document.getElementById('noteStatus');
+try{notesBox.value=localStorage.getItem('vung67_13tinhcu_note_text_v1')||''}catch(e){}
+notesBox.addEventListener('input',()=>{
+ try{localStorage.setItem('vung67_13tinhcu_note_text_v1',notesBox.value);noteStatus.textContent='Đã lưu ghi chú';pushShared()}
+ catch(e){noteStatus.textContent='Không thể tự lưu; hãy sao chép ghi chú để dự phòng'}
+});
+document.getElementById('clearNotes').onclick=()=>{
+ if(!confirm('Bạn muốn xóa toàn bộ ghi chú?'))return;
+ notesBox.value='';
+ try{localStorage.removeItem('vung67_13tinhcu_note_text_v1')}catch(e){}
+ noteStatus.textContent='Đã xóa ghi chú';
+};
+let noteMode=false, mapNotes=[];
+let selectedNoteColor = '#e65359';
+let selectedNoteShape = 'circle';
+const noteShapeInput = document.getElementById('noteShape');
+noteShapeInput.addEventListener('change', () => { selectedNoteShape = noteShapeInput.value; });
+ const noteColorInput = document.getElementById('noteColor');
+
+noteColorInput.addEventListener('input', () => {
+    selectedNoteColor = noteColorInput.value;
+});
+const noteStoreKey='vung67_13tinhcu_pinned_notes_v1';
+function saveMapNotes(){
+  try{
+    const plainNotes = mapNotes.map(n => ({
+      lat: n.lat,
+      lng: n.lng,
+      text: n.text,
+      color: n.color || '#e65359',
+        shape: n.shape || 'circle'
+    }));
+
+    localStorage.setItem(noteStoreKey, JSON.stringify(plainNotes));
+    noteStatus.textContent = 'Đã lưu ' + plainNotes.length + ' ghi chú trên bản đồ';
+
+    // Đồng bộ cả màu ghi chú lên Firebase
+    pushShared();
+
+  }catch(e){
+    noteStatus.textContent = 'Không lưu được ghi chú: ' + e.message;
+  }
+}
+function noteShapeStyle(shape){
+ const styles={
+  circle:'border-radius:50%;border:2px solid white;',
+  square:'border:2px solid white;',
+  triangle:'clip-path:polygon(50% 0%,0% 100%,100% 100%);',
+  diamond:'clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);',
+  star:'clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 93%,50% 72%,21% 93%,32% 57%,2% 35%,39% 35%);'
+ };
+ return styles[shape]||styles.circle;
+}
+const legendStoreKey='vung67_13tinhcu_custom_legend_v1';
+try{customLegendItems=JSON.parse(localStorage.getItem(legendStoreKey)||'[]');if(!Array.isArray(customLegendItems))customLegendItems=[]}catch(e){customLegendItems=[]}
+function renderCustomLegend(){
+ const box=document.getElementById('customLegendList'); box.innerHTML='';
+ if(!customLegendItems.length){box.innerHTML='<span class="small">Chưa có chú thích nào.</span>';return;}
+ customLegendItems.forEach((item,index)=>{
+  const row=document.createElement('span');row.className='legend-entry';
+  const symbol=document.createElement('span');symbol.className='legend-symbol';
+  symbol.style.background=item.color||'#e65359';symbol.style.cssText+=noteShapeStyle(item.shape);
+  const label=document.createElement('span');label.textContent=item.text;
+  row.append(symbol,label);
+  if(EDIT_MODE){
+   const del=document.createElement('button');
+   del.type='button';
+   del.className='legend-delete';
+   del.title='Xóa chú thích';
+   del.setAttribute('aria-label','Xóa chú thích '+item.text);
+   del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg>';
+   del.onclick=()=>{if(confirm('Bạn có muốn xóa chú thích “'+item.text+'” không?')){customLegendItems.splice(index,1);saveCustomLegend()}};
+   row.append(del);
+  }
+  box.append(row);
+ });
+}
+function saveCustomLegend(){
+ try{localStorage.setItem(legendStoreKey,JSON.stringify(customLegendItems));}catch(e){}
+ renderCustomLegend();pushShared();
+}
+document.getElementById('addLegend').addEventListener('click',()=>{
+ if(!EDIT_MODE)return;
+ const text=document.getElementById('legendText').value.trim();
+ if(!text){alert('Bạn nhập nội dung chú thích trước nhé.');return;}
+ customLegendItems.push({text,color:document.getElementById('legendColor').value,shape:document.getElementById('legendShape').value});
+ document.getElementById('legendText').value='';
+ saveCustomLegend();
+});
+renderCustomLegend();
+function drawMapNotes(){
+ mapNotes.forEach(n=>{
+  if(n.marker)n.marker.remove();
+ const color = n.color || '#e65359';
+n.marker = L.marker([n.lat, n.lng], {
+  draggable: EDIT_MODE,
+  icon: L.divIcon({
+    className: 'custom-note-dot',
+    html: `<div style="background:${color};width:16px;height:16px;${noteShapeStyle(n.shape)}filter:drop-shadow(0 1px 2px #555);"></div>`,
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
+  })
+}).addTo(map);
+  // Nội dung chỉ xuất hiện khi rê chuột lên chấm; trên điện thoại có thể chạm để xem.
+  n.marker.bindTooltip(n.text,{
+    permanent:false,
+    direction:'top',
+    sticky:true,
+    className:'map-note-label',
+    opacity:1,
+    interactive:false
+  });
+  if(EDIT_MODE){
+   n.marker.on('dragend',e=>{const p=e.target.getLatLng();n.lat=p.lat;n.lng=p.lng;saveMapNotes()});
+   n.marker.on('click',()=>{if(confirm('Xóa ghi chú này?')){n.marker.remove();mapNotes=mapNotes.filter(x=>x!==n);saveMapNotes()}});
+  }
+ });
+}
+try{const saved=JSON.parse(localStorage.getItem(noteStoreKey)||'[]');mapNotes=Array.isArray(saved)?saved.filter(n=>Number.isFinite(n.lat)&&Number.isFinite(n.lng)&&typeof n.text==='string'):[]}catch(e){mapNotes=[]}
+// Ghi lại lần nữa khi đóng/ tải lại trang để tránh mất thay đổi gần nhất.
+window.addEventListener('beforeunload',saveMapNotes);
+document.getElementById('addNote').onclick=()=>{
+ const text=document.getElementById('notes').value.trim();
+ if(!text){alert('Bạn nhập nội dung ghi chú trước nhé.');return}
+ noteMode=true;
+ document.getElementById('noteStatus').textContent='Đang chờ chọn vị trí trên bản đồ. Bấm vào nơi muốn đặt ghi chú.';
+ document.getElementById('map').style.cursor='crosshair';
+};
+function placeMapNote(latlng){
+ if(!noteMode)return false;
+ const text=document.getElementById('notes').value.trim();
+ if(!text)return false;
+ mapNotes.push({
+  lat: latlng.lat,
+  lng: latlng.lng,
+  text: text,
+  color: selectedNoteColor,
+  shape: selectedNoteShape
+});
+ saveMapNotes();drawMapNotes();
+ noteMode=false;document.getElementById('map').style.cursor='';
+ document.getElementById('noteStatus').textContent='Đã đặt ghi chú. Bạn có thể kéo ghi chú để đổi vị trí; bấm ghi chú để xóa.';
+ return true;
+}
+map.on('click',e=>placeMapNote(e.latlng));
+document.getElementById('clearNotes').onclick=()=>{
+ if(!confirm('Xóa tất cả ghi chú trên bản đồ?'))return;
+ mapNotes.forEach(n=>n.marker&&n.marker.remove());mapNotes=[];saveMapNotes();
+ document.getElementById('noteStatus').textContent='Đã xóa ghi chú trên bản đồ.';
+};
+function refreshLabels(){
+ if(!layer)return;
+ const show=document.getElementById('labels').checked;
+ layer.eachLayer(l=>{
+  if(show){
+   if(!l.getTooltip())l.bindTooltip(nameOf(l.feature),{
+    permanent:false,
+    direction:'top',
+    sticky:true,
+    className:'area-label',
+    opacity:.98
+   });
+   else l.setTooltipContent(nameOf(l.feature));
+  }else if(l.getTooltip()){
+   l.unbindTooltip();
+  }
+ });
+}
+document.getElementById('labels').onchange=refreshLabels;
+map.on('zoomend moveend',refreshLabels);
+document.getElementById('reset').onclick=()=>{if(!EDIT_MODE)return;colorById={};saveColors();repaint()};
+document.getElementById('export').onclick=()=>{if(!EDIT_MODE)return;const project={format:'vung5-map-project',version:1,colors:colorById,notes:mapNotes.map(n=>({
+  lat:n.lat,
+  lng:n.lng,
+  text:n.text,
+  color:n.color || '#e65359'
+})),noteText:notesBox.value};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}));a.download='du-lieu-ban-do-vung-2.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.getElementById('import').onchange=async e=>{if(!EDIT_MODE){e.target.value='';return}try{const data=JSON.parse(await e.target.files[0].text());if(data&&data.format==='vung5-map-project'){colorById=data.colors&&typeof data.colors==='object'?data.colors:{};mapNotes=Array.isArray(data.notes)?data.notes.filter(n=>Number.isFinite(n.lat)&&Number.isFinite(n.lng)&&typeof n.text==='string').map(n=>({
+  lat:n.lat,
+  lng:n.lng,
+  text:n.text,
+  color:n.color || '#e65359'
+})):[];notesBox.value=typeof data.noteText==='string'?data.noteText:'';saveColors();saveMapNotes();try{localStorage.setItem('vung67_13tinhcu_note_text_v1',notesBox.value)}catch(e){}if(layer){layer.remove();layersById.clear();}await load();}else{colorById=data;saveColors();repaint()}}catch(err){alert('File JSON không hợp lệ: '+err.message)}finally{e.target.value=''}};
+async function load(){
+ // Ba tỉnh mới chứa địa bàn của sáu tỉnh/thành cũ thuộc Vùng 6 - Vùng 7.
+ const provinces=[
+  {name:"Tây Ninh",code:"80"},
+  {name:"Đồng Tháp",code:"82"},
+  {name:"Vĩnh Long",code:"86"},
+  {name:"An Giang",code:"91"},
+  {name:"Cần Thơ",code:"92"},
+  {name:"Cà Mau",code:"96"}
+ ];
+ const all=[], failures=[];
+ for(const p of provinces){
+  const u='https://tinhthanhpho.com/data/wards-'+p.code+'.geojson';
+  try{
+   const r=await fetch(u); if(!r.ok)throw Error('HTTP '+r.status);
+   const d=await r.json(), g=d.type==='FeatureCollection'?d:(d.geojson||d.data||null);
+   if(!g||!Array.isArray(g.features))throw Error('GeoJSON không hợp lệ');
+   g.features.filter(f=>f.geometry).forEach(f=>{
+    f.properties=f.properties||{}; f.properties.__province=p.name; all.push(f);
+   });
+  }catch(e){failures.push(p.name+': '+e.message)}
+ }
+ if(!all.length)throw Error('Không tải được dữ liệu ranh giới. '+failures.join('; '));
+ let oldProvinceByWard=new Map();
+ try{
+  oldProvinceByWard=await loadOldProvinceMap();
+  all.forEach(f=>{
+   const code=idOf(f);
+   f.properties.__oldProvince=oldProvinceByWard.get(code)||'';
+  });
+ }catch(e){
+  document.getElementById('status').textContent='Đã tải ranh giới nhưng chưa tải được bảng đối chiếu tỉnh cũ: '+e.message;
+ }
+ // Chỉ giữ các xã/phường mới có nguồn gốc từ 13 tỉnh cũ thuộc Vùng 6 - Vùng 7.
+ // Những địa bàn thuộc các tỉnh cũ khác sẽ không được đưa vào bản đồ.
+ const includedOldProvinces=new Set([
+  "Long An",
+  "Đồng Tháp",
+  "Tiền Giang",
+  "Bến Tre",
+  "Vĩnh Long",
+  "Trà Vinh",
+  "An Giang",
+  "Kiên Giang",
+  "Cần Thơ",
+  "Hậu Giang",
+  "Sóc Trăng",
+  "Bạc Liêu",
+  "Cà Mau"
+]);
+ const totalLoaded=all.length;
+ const unmatched=all.filter(f=>!f.properties.__oldProvince).length;
+ all.splice(0,all.length,...all.filter(f=>includedOldProvinces.has(f.properties.__oldProvince)));
+ if(!all.length){
+  throw Error('Không xác định được xã/phường thuộc 13 tỉnh cũ. Bảng đối chiếu xã cũ - xã mới có thể chưa tải được hoặc mã địa bàn không khớp.');
+ }
+ features=all;
+ layer=L.geoJSON({type:'FeatureCollection',features},{style:sty,onEachFeature:(f,l)=>{
+  layersById.set(idOf(f),l);
+  l.on('click',e=>{if(placeMapNote(e.latlng))return;paint(f)});
+  l.on('mouseover',()=>{l.setStyle({color:'#263b44',weight:2.8,opacity:1,fillOpacity:1});if(l.bringToFront)l.bringToFront()});
+  l.on('mouseout',()=>{l.setStyle(sty(f))});
+  if(document.getElementById('labels').checked)l.bindTooltip(nameOf(f),{
+   permanent:false,
+   direction:'top',
+   sticky:true,
+   className:'area-label',
+   opacity:.98
+  });
+  l.bindPopup(()=>'<b>'+nameOf(f)+'</b><br>'+(props(f).__oldProvince||props(f).__province||'Chưa xác định tỉnh cũ')+' (tỉnh cũ)<br>Nhấn bản đồ để tô màu');
+ }}).addTo(map);
+ map.fitBounds(layer.getBounds(),{padding:[12,12]});
+  setTimeout(()=>map.invalidateSize(true),250);
+  renderList();refreshLabels();drawMapNotes();
+ document.getElementById('status').textContent='Đã tải '+features.length+' xã/phường thuộc 13 tỉnh cũ (đã loại '+(totalLoaded-features.length)+' địa bàn ngoài Vùng 2).'+(unmatched?' Có '+unmatched+' địa bàn chưa đối chiếu được nên không hiển thị.':'')+(failures.length?' Chưa tải được dữ liệu một số tỉnh/thành mới: '+failures.join(' | '):'');
+}
+load().catch(err=>{document.getElementById('status').textContent='Không tải được dữ liệu ranh giới: '+err.message+'. Hãy thử mở lại khi có Internet.';document.getElementById('items').innerHTML='<div class="small" style="padding:10px">Tải dữ liệu bản đồ thất bại. Kiểm tra kết nối Internet rồi tải lại trang.</div>'});
+
+sharedRef.on('value', snap => {
+  const d = snap.val();
+
+  if (!d) {
+    cloudReady = true;
+    pushShared();
+    return;
+  }
+
+  const rc = d.colors && typeof d.colors === 'object'
+    ? d.colors : {};
+  const rl = Array.isArray(d.legendItems) ? d.legendItems : [];
+
+  const rn = Array.isArray(d.notes)
+    ? d.notes.filter(n =>
+        Number.isFinite(n.lat) &&
+        Number.isFinite(n.lng) &&
+        typeof n.text === 'string'
+      ).map(n => ({
+        lat: n.lat,
+        lng: n.lng,
+        text: n.text,
+        color: n.color || '#e65359',
+        shape: n.shape || 'circle'
+      }))
+    : [];
+
+  const currentNotes = mapNotes.map(n => ({
+    lat: n.lat,
+    lng: n.lng,
+    text: n.text,
+    color: n.color || '#e65359',
+        shape: n.shape || 'circle'
+  }));
+
+  const changed =
+    JSON.stringify(colorById) !== JSON.stringify(rc) ||
+    JSON.stringify(currentNotes) !== JSON.stringify(rn) ||
+    notesBox.value !== (d.noteText || '') ||
+    JSON.stringify(customLegendItems) !== JSON.stringify(rl);
+
+  if (changed) {
+    colorById = rc;
+    mapNotes = rn;
+    notesBox.value = d.noteText || '';
+    customLegendItems = rl;
+    try{localStorage.setItem(legendStoreKey,JSON.stringify(rl));}catch(e){}
+    renderCustomLegend();
+
+    try {
+      localStorage.setItem(colorStoreKey, JSON.stringify(rc));
+      localStorage.setItem(noteStoreKey, JSON.stringify(rn));
+      localStorage.setItem('vung67_13tinhcu_note_text_v1', notesBox.value);
+    } catch (e) {}
+
+    if (layer) {
+      layer.remove();
+      layersById.clear();
+    }
+
+    load().catch(console.error);
+  }
+
+  cloudReady = true;
+  document.getElementById('status').textContent =
+    'Đã kết nối Firebase — dữ liệu đang chia sẻ trực tuyến.';
+});
+</script></body></html>
